@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 Familjebron — المدن السويدية | Svenska städer</title>
+  <meta name="description" content="دليل عائلي ثنائي اللغة بالعربية الفصحى والسويدية لاستكشاف عشر مدن سويدية من الشمال إلى الجنوب مع مصادر رسمية موثقة ومفردات سويدية وأسئلة حوار عائلي.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173F5F'/%3E%3Cpath d='M7 26C11 19 29 19 33 26' stroke='%23F6F3EC' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='12.5' r='3.5' fill='%23E5B95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <!-- Visible bilingual AI Disclosure -->
+  <div class="ai-banner" role="region" aria-label="إفصاح الذكاء الاصطناعي والمراجعة البشرية" id="ai-disclosure-top">
+    <div class="container ai-banner__inner">
+      <span class="ai-banner__badge" id="ai-badge-label">إفصاح محتوى · AI</span>
+      <p class="ai-banner__text" id="ai-banner-text">
+        <span lang="ar">محتوى أُعد بمساعدة الذكاء الاصطناعي ويخضع للمراجعة البشرية المستمرة؛ تُوثَّق الحقائق عبر المصادر الرسمية المذكورة.</span>
+        <span class="ai-banner__sep" aria-hidden="true">|</span>
+        <span lang="sv" dir="ltr">Innehållet är skapat med AI-stöd och kräver löpande mänsklig granskning; fakta verifieras via angivna officiella källor.</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="#173F5F"/>
+            <path d="M7 26C11 19 29 19 33 26" stroke="#F6F3EC" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12 26V21.5M20 26V19.5M28 26V21.5" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="12.5" r="3.5" fill="#E5B95C"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__kicker" id="brand-kicker">02 Familjebron · جسر الأسرة</span>
+          <h1 class="brand__title" id="site-title">المدن السويدية <span class="brand__title-sub" lang="sv" dir="ltr">Svenska städer</span></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="تبديل اللغة / Språkval">
+          <button type="button" class="lang-switch__btn" id="lang-ar" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" class="lang-switch__btn" id="lang-sv" data-lang="sv" aria-pressed="false" lang="sv">Svenska</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- Intro & Controls -->
+    <section class="intro-band" aria-labelledby="intro-heading">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <h2 class="intro-copy__heading" id="intro-heading">استكشف عشر مدن سويدية من الشمال القطبي إلى الجنوب البحري</h2>
+            <p class="intro-copy__lead" id="intro-lead">
+              نسخة مخصّصة للعائلات الناطقة بالعربية في السويد: تجمع بين الحقائق الموثقة من البلديات والجهات الرسمية، والاقتراحات العائلية واللغوية لفتح حوارات ممتعة حول كل مدينة.
+            </p>
+          </div>
+          <div class="legend-card" aria-label="دليل التمييز التحريري">
+            <h3 class="legend-card__title" id="legend-title">كيف تقرأ بطاقة كل مدينة؟</h3>
+            <ul class="legend-list">
+              <li class="legend-list__item">
+                <span class="pill pill--verified" id="legend-verified-pill">حقيقة موثّقة</span>
+                <span class="legend-list__desc" id="legend-verified-desc">معلومات مُتحقّق منها عبر مواقع البلديات والجهات الرسمية بتاريخ 2026-12-26.</span>
+              </li>
+              <li class="legend-list__item">
+                <span class="pill pill--editorial" id="legend-editorial-pill">اقتراح عائلي / تحريري</span>
+                <span class="legend-list__desc" id="legend-editorial-desc">نصائح عائلية وموسمية وملاحظات مواصلات عامة دون جداول أو أسعار متغيرة.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Search + Region Filter -->
+        <div class="controls-bar" role="search" aria-label="البحث والتصفية حسب المنطقة">
+          <div class="search-wrap">
+            <label class="sr-only" for="city-search" id="search-label">ابحث عن مدينة أو محافظة أو كلمة سويدية</label>
+            <svg class="search-wrap__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="city-search"
+              class="search-input"
+              placeholder="ابحث باسم المدينة، المحافظة، المعلم، أو كلمة سويدية..."
+              autocomplete="off"
+            >
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="مسح البحث">×</button>
+          </div>
+
+          <div class="region-filters" id="region-filters" role="group" aria-label="تصفية حسب المنطقة الجغرافية"></div>
+        </div>
+
+        <div class="region-explainer" id="region-explainer" aria-live="polite">
+          <div class="region-explainer__body">
+            <strong class="region-explainer__title" id="region-explainer-title"></strong>
+            <p class="region-explainer__text" id="region-explainer-text"></p>
+          </div>
+          <span class="results-counter" id="results-counter" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Explorer: Map + City Cards + Detail Panel -->
+    <section class="explorer-section" aria-label="مستكشف المدن السويدية">
+      <div class="container explorer-layout">
+        <!-- Left / Start column: Simplified SVG Map + City Cards -->
+        <div class="explorer-sidebar">
+          <section class="map-card" aria-labelledby="map-heading">
+            <div class="map-card__header">
+              <h2 class="map-card__title" id="map-heading">خريطة السويد المبسّطة</h2>
+              <span class="map-card__note" id="map-note">مواضع تقريبية · اضغط أو استخدم لوحة المفاتيح</span>
+            </div>
+
+            <div class="map-stage">
+              <svg
+                id="sweden-map"
+                class="sweden-map"
+                dir="ltr"
+                viewBox="0 0 280 510"
+                role="img"
+                aria-labelledby="map-svg-title map-svg-desc"
+              >
+                <title id="map-svg-title">خريطة تقريبية لمواقع عشر مدن سويدية</title>
+                <desc id="map-svg-desc">خريطة مبسطة للسويد مقسمة إلى نورلاند في الشمال وسفيالاند في الوسط ويوتالاند في الجنوب مع مواضع المدن العشر.</desc>
+
+                <!-- Subtle Baltic & West Coast water backdrop -->
+                <rect x="0" y="0" width="280" height="510" rx="14" fill="#EAF1F5"/>
+
+                <!-- Region divider guides -->
+                <line x1="20" y1="258" x2="260" y2="258" stroke="#173F5F" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+                <line x1="20" y1="342" x2="260" y2="342" stroke="#173F5F" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+
+                <!-- Region water labels -->
+                <text x="26" y="138" class="map-region-label" id="map-label-norrland">Norrland</text>
+                <text x="24" y="302" class="map-region-label" id="map-label-svealand">Svealand</text>
+                <text x="24" y="418" class="map-region-label" id="map-label-gotaland">Götaland</text>
+
+                <!-- Simplified mainland Sweden silhouette divided into 3 approximate landsdelar -->
+                <!-- Norrland -->
+                <path
+                  class="map-land map-land--norrland"
+                  data-region-shape="norrland"
+                  d="M198 22 L226 32 L238 66 L232 108 L216 144 L218 178 L206 218 L188 258 L112 258 L114 218 L128 174 L144 134 L162 96 L176 58 Z"
+                />
+                <!-- Svealand -->
+                <path
+                  class="map-land map-land--svealand"
+                  data-region-shape="svealand"
+                  d="M112 258 L188 258 L194 286 L194 318 L178 342 L98 342 L94 312 L102 282 Z"
+                />
+                <!-- Götaland mainland -->
+                <path
+                  class="map-land map-land--gotaland"
+                  data-region-shape="gotaland"
+                  d="M98 342 L178 342 L172 378 L166 418 L154 446 L124 468 L94 466 L86 436 L82 396 L84 364 Z"
+                />
+                <!-- Gotland island -->
+                <path
+                  class="map-land map-land--gotaland"
+                  data-region-shape="gotaland"
+                  d="M196 362 L207 368 L206 394 L196 414 L188 408 L189 380 Z"
+                />
+                <!-- Lake Vättern & Mälaren accents -->
+                <ellipse cx="131" cy="360" rx="5.5" ry="15" fill="#CFE2EC" stroke="#8FB2C4" stroke-width="0.8"/>
+                <ellipse cx="164" cy="316" rx="11" ry="4.5" fill="#CFE2EC" stroke="#8FB2C4" stroke-width="0.8"/>
+
+                <!-- Interactive pins injected by js/app.js -->
+                <g id="map-pins"></g>
+              </svg>
+            </div>
+
+            <div class="map-legend" aria-hidden="true">
+              <span class="map-legend__item"><i class="dot dot--norrland"></i> <span id="legend-norrland">الشمال · Norrland</span></span>
+              <span class="map-legend__item"><i class="dot dot--svealand"></i> <span id="legend-svealand">الوسط · Svealand</span></span>
+              <span class="map-legend__item"><i class="dot dot--gotaland"></i> <span id="legend-gotaland">الجنوب · Götaland</span></span>
+            </div>
+          </section>
+
+          <section class="list-section" aria-labelledby="list-heading">
+            <div class="list-section__header">
+              <h2 class="list-section__title" id="list-heading">قائمة المدن</h2>
+              <button type="button" class="reset-btn" id="reset-filters-btn" hidden>إعادة ضبط التصفية</button>
+            </div>
+            <div class="city-list" id="city-list" role="list"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <p id="empty-state-text">لم نعثر على مدينة مطابقة لبحثك.</p>
+              <button type="button" class="btn-secondary" id="empty-reset-btn">عرض جميع المدن العشر</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right / End column: City Detail Panel -->
+        <article class="detail-panel" id="city-detail" aria-live="polite" tabindex="-1">
+          <!-- Rendered dynamically by js/app.js -->
+        </article>
+      </div>
+    </section>
+
+    <!-- Linktree Tourist Links Block -->
+    <section class="tourism-section" id="tourism-links" aria-labelledby="tourism-heading">
+      <div class="container">
+        <div class="tourism-card">
+          <div class="tourism-card__header">
+            <div>
+              <span class="section-eyebrow" id="tourism-eyebrow">روابط سياحية مختارة · Linktree</span>
+              <h2 class="tourism-card__title" id="tourism-heading">جولات وأدلة السفر إلى السويد وستوكهولم</h2>
+              <p class="tourism-card__lead" id="tourism-lead">
+                الروابط أدناه خارجية وتُفتح في نافذة جديدة عند النقر فقط، ولا تُحمّل أي ملفات أو أدوات تتبع داخل هذه الصفحة.
+              </p>
+            </div>
+          </div>
+          <div class="tourism-grid" id="tourism-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-disclosure">
+        <h2 class="footer-disclosure__title" id="footer-ai-title">إفصاح الذكاء الاصطناعي والخصوصية</h2>
+        <p class="footer-disclosure__text" id="footer-ai-ar" lang="ar">
+          أُعدّ محتوى مشروع «02 Familjebron — المدن السويدية» بمساعدة الذكاء الاصطناعي ويحتاج إلى مراجعة بشرية وتحريرية مستمرة؛ جميع الحقائق البلدية موثّقة بمصادر رسمية. لا تستخدم هذه الصفحة ملفات تعريف ارتباط أو تتبعًا أو موارد محمّلة من جهات خارجية، وتُفتح جميع الروابط الخارجية عند النقر فقط.
+        </p>
+        <p class="footer-disclosure__text footer-disclosure__text--sv" id="footer-ai-sv" lang="sv" dir="ltr">
+          Innehållet i ”02 Familjebron — Svenska städer” har tagits fram med hjälp av AI och kräver löpande mänsklig granskning. Sidan laddar inga externa resurser, spårningsskript eller API-nycklar; alla externa länkar öppnas endast vid klick.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span id="footer-date">تاريخ التحقق من المصادر: 2026-12-26</span>
+        <span aria-hidden="true">·</span>
+        <span id="footer-scope">02 Familjebron · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
