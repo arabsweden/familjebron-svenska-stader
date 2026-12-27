@@ -52,6 +52,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   overflow-x: clip;
 }
 
@@ -235,6 +236,43 @@ a:hover {
   color: var(--ink-secondary);
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem 0.75rem;
+}
+
+.quick-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quick-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--bg-fjord);
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-nav__link:hover {
+  background: var(--bg-fjord-soft);
+  border-color: var(--bg-fjord);
+  color: var(--bg-fjord-dark);
+}
+
 .lang-switch {
   display: inline-flex;
   background: var(--bg-subtle);
@@ -249,6 +287,7 @@ a:hover {
   border: 0;
   background: transparent;
   color: var(--ink-secondary);
+  min-height: 36px;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
   font-size: 0.88rem;
@@ -418,14 +457,14 @@ a:hover {
   top: 50%;
   inset-inline-end: 0.6rem;
   transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 0;
   background: var(--bg-subtle);
   color: var(--ink-primary);
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1;
 }
 
@@ -1184,6 +1223,30 @@ a:hover {
     padding-block: 0.7rem;
   }
 
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quick-nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    padding-bottom: 0.1rem;
+  }
+
+  .quick-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-nav__link {
+    font-size: 0.78rem;
+    padding: 0.26rem 0.56rem;
+    flex-shrink: 0;
+  }
+
   .detail-panel {
     padding: 1.15rem;
   }
@@ -1197,6 +1260,10 @@ a:hover {
   .source-item {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .source-item__meta {
+    white-space: normal;
   }
 
   .region-btn {

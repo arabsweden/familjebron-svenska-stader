@@ -16,7 +16,7 @@
     <div class="container ai-banner__inner">
       <span class="ai-banner__badge" id="ai-badge-label">إفصاح محتوى · AI</span>
       <p class="ai-banner__text" id="ai-banner-text">
-        <span lang="ar">محتوى أُعد بمساعدة الذكاء الاصطناعي ويخضع للمراجعة البشرية المستمرة؛ تُوثَّق الحقائق عبر المصادر الرسمية المذكورة.</span>
+        <span lang="ar" dir="rtl">محتوى أُعد بمساعدة الذكاء الاصطناعي ويخضع للمراجعة البشرية المستمرة؛ تُوثَّق الحقائق عبر المصادر الرسمية المذكورة.</span>
         <span class="ai-banner__sep" aria-hidden="true">|</span>
         <span lang="sv" dir="ltr">Innehållet är skapat med AI-stöd och kräver löpande mänsklig granskning; fakta verifieras via angivna officiella källor.</span>
       </p>
@@ -41,6 +41,12 @@
       </div>
 
       <div class="header-actions">
+        <nav class="quick-nav" aria-label="تنقّل سريع في الصفحة" id="quick-nav">
+          <a class="quick-nav__link" href="#map-section" id="nav-map">الخريطة</a>
+          <a class="quick-nav__link" href="#cities-section" id="nav-cities">المدن</a>
+          <a class="quick-nav__link" href="#city-detail" id="nav-detail">التفاصيل</a>
+          <a class="quick-nav__link" href="#tourism-links" id="nav-services">خدمات وجولات</a>
+        </nav>
         <div class="lang-switch" role="group" aria-label="تبديل اللغة / Språkval">
           <button type="button" class="lang-switch__btn" id="lang-ar" data-lang="ar" aria-pressed="true">العربية</button>
           <button type="button" class="lang-switch__btn" id="lang-sv" data-lang="sv" aria-pressed="false" lang="sv">Svenska</button>
@@ -57,7 +63,7 @@
           <div class="intro-copy">
             <h2 class="intro-copy__heading" id="intro-heading">استكشف عشر مدن سويدية من الشمال القطبي إلى الجنوب البحري</h2>
             <p class="intro-copy__lead" id="intro-lead">
-              نسخة مخصّصة للعائلات الناطقة بالعربية في السويد: تجمع بين الحقائق الموثقة من البلديات والجهات الرسمية، والاقتراحات العائلية واللغوية لفتح حوارات ممتعة حول كل مدينة.
+              دليل سهل وموثّق للمغتربين العرب داخل السويد وخارجها — للقادم الجديد والمقيم والأسرة والمهتم بالسويد: يجمع بين الحقائق الرسمية الموثّقة والاقتراحات العائلية واللغوية دون تكرار.
             </p>
           </div>
           <div class="legend-card" aria-label="دليل التمييز التحريري">
@@ -111,7 +117,7 @@
       <div class="container explorer-layout">
         <!-- Left / Start column: Simplified SVG Map + City Cards -->
         <div class="explorer-sidebar">
-          <section class="map-card" aria-labelledby="map-heading">
+          <section class="map-card" id="map-section" aria-labelledby="map-heading">
             <div class="map-card__header">
               <h2 class="map-card__title" id="map-heading">خريطة السويد المبسّطة</h2>
               <span class="map-card__note" id="map-note">مواضع تقريبية · اضغط أو استخدم لوحة المفاتيح</span>
@@ -182,7 +188,7 @@
             </div>
           </section>
 
-          <section class="list-section" aria-labelledby="list-heading">
+          <section class="list-section" id="cities-section" aria-labelledby="list-heading">
             <div class="list-section__header">
               <h2 class="list-section__title" id="list-heading">قائمة المدن</h2>
               <button type="button" class="reset-btn" id="reset-filters-btn" hidden>إعادة ضبط التصفية</button>
@@ -225,7 +231,7 @@
     <div class="container site-footer__inner">
       <div class="footer-disclosure">
         <h2 class="footer-disclosure__title" id="footer-ai-title">إفصاح الذكاء الاصطناعي والخصوصية</h2>
-        <p class="footer-disclosure__text" id="footer-ai-ar" lang="ar">
+        <p class="footer-disclosure__text" id="footer-ai-ar" lang="ar" dir="rtl">
           أُعدّ محتوى مشروع «02 Familjebron — المدن السويدية» بمساعدة الذكاء الاصطناعي ويحتاج إلى مراجعة بشرية وتحريرية مستمرة؛ جميع الحقائق البلدية موثّقة بمصادر رسمية. لا تستخدم هذه الصفحة ملفات تعريف ارتباط أو تتبعًا أو موارد محمّلة من جهات خارجية، وتُفتح جميع الروابط الخارجية عند النقر فقط.
         </p>
         <p class="footer-disclosure__text footer-disclosure__text--sv" id="footer-ai-sv" lang="sv" dir="ltr">
