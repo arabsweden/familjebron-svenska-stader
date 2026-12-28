@@ -10,7 +10,12 @@ const UI = {
     titleSub: "Svenska städer",
     introHeading: "استكشف عشر مدن سويدية من الشمال القطبي إلى الجنوب البحري",
     introLead:
-      "نسخة مخصّصة للعائلات الناطقة بالعربية في السويد: تجمع بين الحقائق الموثقة من البلديات والجهات الرسمية، والاقتراحات العائلية واللغوية لفتح حوارات ممتعة حول كل مدينة.",
+      "دليل سهل وموثّق للمغتربين العرب داخل السويد وخارجها — للقادم الجديد والمقيم والأسرة والمهتم بالسويد: يجمع بين الحقائق الرسمية الموثّقة والاقتراحات العائلية واللغوية دون تكرار.",
+    quickNavAria: "تنقّل سريع في الصفحة",
+    navMap: "الخريطة",
+    navCities: "المدن",
+    navDetail: "التفاصيل",
+    navServices: "خدمات وجولات",
     legendTitle: "كيف تقرأ بطاقة كل مدينة؟",
     legendVerifiedPill: "حقيقة موثّقة",
     legendVerifiedDesc: `معلومات مُتحقّق منها عبر مواقع البلديات والجهات الرسمية بتاريخ \u2066${ACCESS_DATE}\u2069.`,
@@ -45,8 +50,8 @@ const UI = {
     secSources: "مصادر رسمية مُتحقّق منها",
     sourcesMeta: (org, date) => `${org} · تاريخ الاطلاع: \u2066${date}\u2069`,
     extLabel: "رابط خارجي",
-    prevCity: (name) => `← المدينة السابقة: ${name}`,
-    nextCity: (name) => `المدينة التالية: ${name} →`,
+    prevCity: (name) => `→ المدينة السابقة: ${name}`,
+    nextCity: (name) => `المدينة التالية: ${name} ←`,
     tourismEyebrow: "روابط سياحية مختارة · Linktree",
     tourismHeading: "جولات وأدلة السفر إلى السويد وستوكهولم",
     tourismLead:
@@ -64,7 +69,12 @@ const UI = {
     titleSub: "المدن السويدية",
     introHeading: "Utforska tio svenska städer – från arktisk norr till skånsk kust",
     introLead:
-      "En fristående familjeguide på standardarabiska och svenska som skiljer verifierade fakta från kommuner och officiella källor från familjevänliga tips och samtalsfrågor.",
+      "En tydlig och verifierad guide för arabisktalande både i och utanför Sverige – för nyanlända, bosatta, familjer och nyfikna: skiljer officiella fakta från praktiska familje- och språktips.",
+    quickNavAria: "Snabbnavigering på sidan",
+    navMap: "Karta",
+    navCities: "Städer",
+    navDetail: "Stadskort",
+    navServices: "Resor & guider",
     legendTitle: "Så läser du varje stadskort",
     legendVerifiedPill: "Verifierade fakta",
     legendVerifiedDesc: `Uppgifter kontrollerade mot kommuner och officiella källor den ${ACCESS_DATE}.`,
@@ -111,11 +121,20 @@ const UI = {
   }
 };
 
+function getInitialCityId() {
+  const hash = window.location.hash || "";
+  const match = hash.match(/^#city=([a-z0-9-]+)$/i);
+  if (match && CITIES.some((c) => c.id === match[1])) {
+    return match[1];
+  }
+  return CITIES[0].id;
+}
+
 const state = {
   lang: "ar",
   region: "all",
   query: "",
-  selectedCityId: CITIES[0].id
+  selectedCityId: getInitialCityId()
 };
 
 const el = {
@@ -124,6 +143,11 @@ const el = {
   aiBadge: document.getElementById("ai-badge-label"),
   brandKicker: document.getElementById("brand-kicker"),
   siteTitle: document.getElementById("site-title"),
+  quickNav: document.getElementById("quick-nav"),
+  navMap: document.getElementById("nav-map"),
+  navCities: document.getElementById("nav-cities"),
+  navDetail: document.getElementById("nav-detail"),
+  navServices: document.getElementById("nav-services"),
   langAr: document.getElementById("lang-ar"),
   langSv: document.getElementById("lang-sv"),
   introHeading: document.getElementById("intro-heading"),
@@ -223,6 +247,14 @@ function renderStaticCopy() {
   el.aiBadge.textContent = t.aiBadge;
   el.brandKicker.textContent = t.brandKicker;
   el.siteTitle.innerHTML = `${escapeHtml(t.titlePrimary)} <span class="brand__title-sub" lang="${isAr ? "sv" : "ar"}" dir="${isAr ? "ltr" : "rtl"}">${escapeHtml(t.titleSub)}</span>`;
+
+  if (el.quickNav) {
+    el.quickNav.setAttribute("aria-label", t.quickNavAria);
+    el.navMap.textContent = t.navMap;
+    el.navCities.textContent = t.navCities;
+    el.navDetail.textContent = t.navDetail;
+    el.navServices.textContent = t.navServices;
+  }
 
   el.langAr.setAttribute("aria-pressed", String(isAr));
   el.langSv.setAttribute("aria-pressed", String(!isAr));
@@ -410,9 +442,9 @@ function renderCityDetail(filtered) {
     .map(
       (item) => `
       <div class="vocab-item">
-        <span class="vocab-item__sv" lang="sv">${escapeHtml(item.sv)}</span>
-        <span class="vocab-item__ar" lang="ar">${escapeHtml(item.ar)}</span>
-        <span class="vocab-item__note">${escapeHtml(item.noteAr)}</span>
+        <span class="vocab-item__sv" lang="sv" dir="ltr">${escapeHtml(item.sv)}</span>
+        <span class="vocab-item__ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</span>
+        <span class="vocab-item__note" lang="ar" dir="rtl">${escapeHtml(item.noteAr)}</span>
       </div>
     `
     )
@@ -586,6 +618,9 @@ function selectCity(cityId, shouldScrollOnMobile = false) {
   }
 
   state.selectedCityId = cityId;
+  if (window.history && typeof window.history.replaceState === "function") {
+    window.history.replaceState(null, "", `#city=${cityId}`);
+  }
   renderAll();
 
   if (shouldScrollOnMobile && window.innerWidth <= 1024) {
@@ -675,6 +710,13 @@ function bindEvents() {
     if (!navBtn) return;
     selectCity(navBtn.getAttribute("data-nav-city"), false);
     el.cityDetail.focus();
+  });
+
+  window.addEventListener("hashchange", () => {
+    const match = (window.location.hash || "").match(/^#city=([a-z0-9-]+)$/i);
+    if (match && CITIES.some((c) => c.id === match[1]) && match[1] !== state.selectedCityId) {
+      selectCity(match[1], false);
+    }
   });
 }
 

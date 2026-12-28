@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو الحلقة — رائد شهاب | عرب السويد</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="swedish-accent-bar" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 42" width="56" height="37" role="img" aria-label="علم السويد">
+            <rect width="64" height="42" rx="6" fill="#005293"></rect>
+            <rect x="18" y="0" width="9" height="42" fill="#FECC02"></rect>
+            <rect x="0" y="16.5" width="64" height="9" fill="#FECC02"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-kicker">عرب السويد · رائد شهاب · Familjebron Sverige</p>
+          <h1>استوديو الحلقة</h1>
+          <p class="brand-subtitle">أدخل موضوع حلقة واحدة ← افحص التكرار أولًا ← احصل على حزمة الإنتاج الكاملة جاهزة للنسخ والتنزيل</p>
+        </div>
+      </div>
+
+      <div class="header-badges" aria-label="معلومات سريعة">
+        <span class="pill pill-gold">يعمل بدون إنترنت 100%</span>
+        <span class="pill pill-navy">فصحى حديثة · 9:16 عمودي</span>
+        <span class="pill pill-verified">صفر حقائق مُخترَعة</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-stack">
+    <!-- القسم 1: مدخلات الحلقة وفحص التكرار -->
+    <section class="card card-primary" aria-labelledby="sec-inputs-title">
+      <div class="section-head">
+        <span class="step-badge">1</span>
+        <div>
+          <h2 id="sec-inputs-title">بيانات الحلقة وفحص التكرار</h2>
+          <p class="section-desc">ابدأ باختيار المحور وكتابة الموضوع للتأكد أنه جديد قبل كتابة أي مشهد.</p>
+        </div>
+      </div>
+
+      <form id="episode-form" novalidate>
+        <fieldset class="axis-fieldset">
+          <legend class="field-label">المحور <span class="req" aria-hidden="true">*</span></legend>
+          <div class="axis-grid" role="radiogroup" aria-label="اختر محور الحلقة">
+            <label class="axis-option">
+              <input type="radio" name="axis" value="الأمثال السويدية" checked>
+              <span class="axis-card">
+                <span class="axis-title">الأمثال السويدية</span>
+                <span class="axis-meta">قناة Arabsweden والمجموعات</span>
+              </span>
+            </label>
+            <label class="axis-option">
+              <input type="radio" name="axis" value="مدن السويد">
+              <span class="axis-card">
+                <span class="axis-title">مدن السويد</span>
+                <span class="axis-meta">قناة Arabsweden والمجموعات</span>
+              </span>
+            </label>
+            <label class="axis-option">
+              <input type="radio" name="axis" value="تاريخ السويد">
+              <span class="axis-card">
+                <span class="axis-title">تاريخ السويد</span>
+                <span class="axis-meta">قناة Arabsweden والمجموعات</span>
+              </span>
+            </label>
+            <label class="axis-option">
+              <input type="radio" name="axis" value="جسر الأسرة">
+              <span class="axis-card">
+                <span class="axis-title">جسر الأسرة</span>
+                <span class="axis-meta">قناة Familjebron للأسرة فقط</span>
+              </span>
+            </label>
+          </div>
+          <p id="channel-routing-note" class="channel-note" aria-live="polite">
+            توجيه القناة: هذا المحور يُنشر على قناة <strong>Arabsweden والمجموعات</strong>.
+          </p>
+        </fieldset>
+
+        <div class="form-grid">
+          <div class="field field-full">
+            <label class="field-label" for="topic-input">
+              عنوان / موضوع الحلقة (عربي أو سويدي) <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="topic-input-row">
+              <input
+                type="text"
+                id="topic-input"
+                name="topic"
+                class="input-control input-large"
+                placeholder="مثال: كيرونا Kiruna أو مثل سويدي جديد أو موضوع للأسرة..."
+                autocomplete="off"
+                required
+              >
+              <button type="button" id="check-dup-btn" class="btn btn-secondary">
+                فحص التكرار
+              </button>
+            </div>
+            <p class="field-hint">يُفحص التكرار تلقائيًا أثناء الكتابة بالعربية والسويدية (<span dir="ltr">Å / Ä / Ö</span>).</p>
+          </div>
+
+          <!-- نتيجة فحص التكرار -->
+          <div class="field field-full">
+            <div id="duplicate-status" class="dup-banner dup-idle" role="status" aria-live="polite">
+              <div class="dup-status-main">
+                <span class="dup-icon" aria-hidden="true">ℹ</span>
+                <div>
+                  <p class="dup-title">اكتب عنوان الحلقة لفحص التكرار أولًا</p>
+                  <p class="dup-detail">سيتم التحقق تلقائيًا من السجل المدمج للأمثال والمدن والتاريخ وجسر الأسرة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="episode-number">رقم الحلقة</label>
+            <input
+              type="number"
+              id="episode-number"
+              name="episodeNumber"
+              class="input-control"
+              value="1"
+              min="1"
+              step="1"
+              inputmode="numeric"
+            >
+            <p id="closing-preview-hint" class="field-hint">
+              عبارة النهاية الدوّارة لهذه الحلقة: <strong>اكتبوا اقتراحاتكم</strong>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="platform-select">المنصة المستهدفة</label>
+            <select id="platform-select" name="platform" class="input-control">
+              <option value="فيسبوك ريلز (Facebook Reels)">فيسبوك ريلز (Facebook Reels)</option>
+              <option value="تيك توك (TikTok)">تيك توك (TikTok)</option>
+              <option value="يوتيوب شورتس (YouTube Shorts)">يوتيوب شورتس (YouTube Shorts)</option>
+              <option value="إنستغرام ريلز / ستوري (ينشرهما رائد يدويًا)">إنستغرام ريلز / ستوري (ينشرهما رائد يدويًا)</option>
+              <option value="كاروسيل فيسبوك / إنستغرام (Carousel)">كاروسيل فيسبوك / إنستغرام (Carousel)</option>
+              <option value="متعدد المنصات (فاصل 3 ساعات + مشاركة متقاطعة واحدة)">متعدد المنصات (فاصل 3 ساعات + مشاركة متقاطعة واحدة)</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label" for="notes-input">ملاحظات إضافية (اختياري)</label>
+            <textarea
+              id="notes-input"
+              name="notes"
+              class="input-control textarea-notes"
+              rows="3"
+              placeholder="مثال: الكلمة السويدية المقصودة، زاوية القصة، أو رابط مصدر رسمي تريد إضافته..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="duplicate-override-box" class="override-box" hidden>
+          <p class="override-text">
+            تم إيقاف التوليد تلقائيًا لأن الموضوع مطابق لعمل منشور أو منفّذ سابقًا. غيّر الموضوع أو اضغط الزر أدناه فقط إذا كنت تحتاج مسودة للمراجعة.
+          </p>
+          <button type="button" id="force-generate-btn" class="btn btn-danger-outline">
+            توليد مسودة رغم تحذير التكرار
+          </button>
+        </div>
+
+        <div class="actions-bar">
+          <button type="submit" id="generate-btn" class="btn btn-gold btn-xl">
+            توليد حزمة الحلقة الكاملة
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-ghost">
+            حلقة جديدة / مسح
+          </button>
+        </div>
+      </form>
+
+      <details class="registry-details">
+        <summary>عرض سجل الحلقات المنفّذة المدمج (<span id="registry-count">0</span> عنصرًا — قابل للتعديل من <span dir="ltr">app.js</span>)</summary>
+        <div id="registry-list" class="registry-grid"></div>
+      </details>
+    </section>
+
+    <!-- القسم 2: حاسبة كريدت Flow + قائمة القواعد -->
+    <div class="two-col-grid">
+      <!-- حاسبة الكريدت -->
+      <section class="card" aria-labelledby="sec-credits-title">
+        <div class="section-head">
+          <span class="step-badge">2</span>
+          <div>
+            <h2 id="sec-credits-title">حاسبة كريدت المشاهد</h2>
+            <p class="section-desc">احسب تكلفة الحلقة والرصيد المتبقي قبل البدء في التوليد.</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="field">
+            <label class="field-label" for="scenes-count">عدد المشاهد</label>
+            <input type="number" id="scenes-count" class="input-control" value="6" min="1" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label class="field-label" for="credit-per-scene">كريدت المشهد</label>
+            <input type="number" id="credit-per-scene" class="input-control" value="30" min="0" step="5" inputmode="numeric">
+          </div>
+          <div class="field field-full">
+            <label class="field-label" for="credit-balance">رصيدك الحالي (كريدت)</label>
+            <input
+              type="number"
+              id="credit-balance"
+              class="input-control"
+              placeholder="أدخل رصيدك الحالي مثلًا 1000"
+              min="0"
+              step="10"
+              inputmode="numeric"
+            >
+          </div>
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="calc-stat">
+            <span class="calc-label">مجموع الحلقة</span>
+            <strong id="credit-total" class="calc-value">180</strong>
+            <span class="calc-unit">كريدت</span>
+          </div>
+          <div id="credit-remaining-card" class="calc-stat calc-stat-neutral">
+            <span class="calc-label">الرصيد المتبقي</span>
+            <strong id="credit-remaining" class="calc-value">—</strong>
+            <span id="credit-remaining-note" class="calc-unit">أدخل رصيدك أعلاه</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- قائمة القواعد الملزمة -->
+      <section class="card" aria-labelledby="sec-rules-title">
+        <div class="section-head section-head-split">
+          <div class="section-head-left">
+            <span class="step-badge">3</span>
+            <div>
+              <h2 id="sec-rules-title">قائمة قواعد الحلقة (11 قاعدة)</h2>
+              <p class="section-desc">راجع كل بند قبل التصدير والنشر.</p>
+            </div>
+          </div>
+          <span id="rules-progress" class="progress-pill" aria-live="polite">0 / 11</span>
+        </div>
+
+        <div id="rules-checklist" class="rules-list" role="group" aria-label="قائمة فحص قواعد الحلقة">
+          <!-- تُبنى ديناميكيًا من app.js -->
+        </div>
+
+        <div class="rules-footer">
+          <button type="button" id="uncheck-rules-btn" class="btn btn-small btn-ghost">إعادة ضبط القائمة</button>
+          <span class="fact-legend">
+            <span class="dot dot-verified"></span> حقيقة موثّقة
+            <span class="dot dot-editorial"></span> اقتراح / تحريري
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- القسم 3: مخرجات حزمة الحلقة -->
+    <section id="pack-section" class="card card-pack" aria-labelledby="sec-pack-title">
+      <div class="section-head section-head-split">
+        <div class="section-head-left">
+          <span class="step-badge">4</span>
+          <div>
+            <h2 id="sec-pack-title">حزمة الحلقة الجاهزة</h2>
+            <p id="pack-meta-summary" class="section-desc">اضغط «توليد حزمة الحلقة الكاملة» لإنشاء كل الأقسام القابلة للتعديل والنسخ.</p>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="copy-all-btn" class="btn btn-navy" disabled>
+            نسخ الحزمة كاملة
+          </button>
+          <button type="button" id="download-md-btn" class="btn btn-gold" disabled>
+            تنزيل ملف Markdown
+          </button>
+        </div>
+      </div>
+
+      <div id="pack-empty-state" class="empty-state">
+        <p class="empty-title">الحزمة جاهزة للتوليد فور إدخال موضوع الحلقة</p>
+        <p class="empty-sub">ستحصل على 7 أقسام مرتبة وقابلة للتعديل المباشر: سكربت 60 ثانية، 6 برومبتات Flow عمودية بلا نص، نص صوت Google AI Studio، كفر 2–4 كلمات، نص النشر بـ 4 هاشتاغات وإفصاح AI، العبارة الدوّارة، وتعليق التثبيت.</p>
+      </div>
+
+      <div id="pack-outputs" class="pack-grid" hidden>
+        <!-- 1. سكربت 60 ثانية -->
+        <article class="pack-item pack-item-wide">
+          <div class="pack-item-head">
+            <div>
+              <h3>1) سكربت فصيح 60 ثانية</h3>
+              <p class="pack-hint">هوك 2 ثانية ← شرح ← مثال يومي ← سؤال ختامي (استبدل العناصر بين [ ] بحقائق موثّقة).</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-script">نسخ</button>
+          </div>
+          <textarea id="out-script" class="output-textarea output-tall" rows="13"></textarea>
+        </article>
+
+        <!-- 2. برومبتات 6 مشاهد Flow -->
+        <article class="pack-item pack-item-wide">
+          <div class="pack-item-head">
+            <div>
+              <h3>2) برومبتات 6 مشاهد Flow عمودية (<span dir="ltr">9:16</span>) — بلا نص داخل المشهد</h3>
+              <p class="pack-hint">اعتمد المشهد الأول + الصوت أولًا قبل إكمال المشاهد الخمسة المتبقية.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-prompts">نسخ</button>
+          </div>
+          <textarea id="out-prompts" class="output-textarea output-tall" rows="15"></textarea>
+        </article>
+
+        <!-- 3. نص صوت Google AI Studio -->
+        <article class="pack-item">
+          <div class="pack-item-head">
+            <div>
+              <h3>3) نص صوت <span dir="ltr">Google AI Studio</span></h3>
+              <p class="pack-hint">جاهز للصق المباشر في أداة التعليق الصوتي بنطق <span dir="ltr">rikssvenska</span> بطيء وواضح.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-voice">نسخ</button>
+          </div>
+          <textarea id="out-voice" class="output-textarea" rows="10"></textarea>
+        </article>
+
+        <!-- 4. عنوان كفر ضخم + شارة السلسلة -->
+        <article class="pack-item">
+          <div class="pack-item-head">
+            <div>
+              <h3>4) عنوان كفر ضخم (2–4 كلمات) + شارة السلسلة</h3>
+              <p class="pack-hint">يظهر من أول إطار وبعيدًا عن الوجه مع العلامة المائية وعلم السويد.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-cover">نسخ</button>
+          </div>
+          <textarea id="out-cover" class="output-textarea" rows="10"></textarea>
+        </article>
+
+        <!-- 5. نص نشر بـ 4 هاشتاغات فقط + إفصاح AI -->
+        <article class="pack-item pack-item-wide">
+          <div class="pack-item-head">
+            <div>
+              <h3>5) نص النشر (4 هاشتاغات بالضبط + إفصاح AI)</h3>
+              <p class="pack-hint">تذكير إلزامي: فعّل زر وسم AI في المنصة مع الإفصاح داخل النص — وإن تعذّر الوسم فلا يُنشر.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-caption">نسخ</button>
+          </div>
+          <textarea id="out-caption" class="output-textarea" rows="11"></textarea>
+        </article>
+
+        <!-- 6. عبارة نهاية قصيرة دوّارة -->
+        <article class="pack-item">
+          <div class="pack-item-head">
+            <div>
+              <h3>6) عبارة النهاية الدوّارة</h3>
+              <p id="closing-cycle-label" class="pack-hint">تتغيّر تلقائيًا حسب رقم الحلقة.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-closing">نسخ</button>
+          </div>
+          <textarea id="out-closing" class="output-textarea output-compact" rows="4"></textarea>
+        </article>
+
+        <!-- 7. تعليق سؤال للتثبيت -->
+        <article class="pack-item">
+          <div class="pack-item-head">
+            <div>
+              <h3>7) تعليق سؤال للتثبيت</h3>
+              <p class="pack-hint">يُثبَّت كأول تعليق لتحفيز التفاعل والمقترحات.</p>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="out-pinned">نسخ</button>
+          </div>
+          <textarea id="out-pinned" class="output-textarea output-compact" rows="4"></textarea>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="ai-disclosure-box">
+        <p>
+          <strong>إفصاح الذكاء الاصطناعي والمراجعة البشرية:</strong>
+          تُنتج هذه الأداة قوالب إنتاجية محلية بالكامل دون اختراع أي حقائق. يجب مراجعة كل معلومة وتوثيقها من مصدر رسمي وبمراجعة بشرية من رائد شهاب قبل النشر.
+        </p>
+        <p lang="sv" dir="ltr" class="sv-disclosure">
+          <strong>AI-upplysning &amp; mänsklig granskning:</strong>
+          Detta lokala verktyg skapar produktionsmallar utan påhittade fakta. All sakinformation ska verifieras mot officiella källor och granskas av Raed Shihab före publicering.
+        </p>
+      </div>
+      <p class="footer-credit">استوديو الحلقة · رائد شهاب · عرب السويد (<span dir="ltr">Arabsweden / Familjebron Sverige</span>)</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

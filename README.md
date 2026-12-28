@@ -50,3 +50,12 @@
 - **صفر موارد خارجية محمّلة:** لا خطوط CDN، لا صور خارجية، لا أدوات تتبع، لا ملفات تعريف ارتباط، ولا مفاتيح API.
 - **الروابط الخارجية عند النقر فقط:** جميع روابط المصادر والروابط السياحية موسومة بـ `target="_blank" rel="noopener noreferrer"`.
 - **تجنّب الأرقام المتغيرة:** لم تُدرَج أرقام السكان أو جداول المواعيد أو أسعار التذاكر المتغيرة في النسخة الأولى.
+
+## بيئة الإنتاج والمونتاج وإعدادات Antigravity
+- [GEMINI.md](./GEMINI.md): قواعد الـ Workspace التلقائية (الصلاحيات المعتمدة `Auto` للعمل اليومي الآمن ولا `Turbo` دون إذن، توجيه المهارات، ومنع اختراع الحقائق).
+- [WORKFLOW.md](./WORKFLOW.md): دليل التشغيل السريع، إعدادات النماذج (`Gemini Neon High` / الأخف)، قواعد التسمية الموحدة، وقوائم بداية/نهاية جلسة المونتاج.
+- [STYLE-BIBLE.md](./STYLE-BIBLE.md): الهوية البصرية، الألوان، الخطوط العربية/السويدية، الكاميرا (`shot-director`)، الصوت، قواعد `Three.js`، وقائمة `QA`.
+- [SKILLS-MANIFEST.md](./SKILLS-MANIFEST.md): سجل المهارات الـ 21 المثبّتة مرة واحدة في `~/.gemini/config/skills/`.
+- [categories/FAMILJEBRON-18-CATEGORIES.md](./categories/FAMILJEBRON-18-CATEGORIES.md): فهرس فئات Familjebron الـ 18 وربطها بالمدن العشر والمناطق الثلاث.
+- [montage-styles/](./montage-styles/README.md) · [refs/](./refs/README.md) · [assets/](./assets/ASSETS-INDEX.md) · [templates/](./templates/README.md) · [prompts/](./prompts/README.md)
+
